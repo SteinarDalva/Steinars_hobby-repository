@@ -30,7 +30,7 @@
   <script>
     const KANAL_ID = "3632885";
 
-    const domene = "https://mathworks.com";
+    const domene = ["thingspeak", "com"].join(".");
     const base = "https://" + domene + "/channels/" + KANAL_ID + "/charts/";
     document.getElementById("graf1").src = base + "1?results=30&dynamic=true&width=auto";
     document.getElementById("graf2").src = base + "2?results=30&dynamic=true&width=auto";
