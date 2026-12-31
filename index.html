@@ -9,6 +9,7 @@
       margin: 0;
       padding: 12px;
       background: #111;
+      font-family: sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -21,19 +22,57 @@
       max-width: 450px;
       height: 260px;
     }
+    .knapper {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      max-width: 450px;
+    }
+    button {
+      flex: 1;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #eee;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-refresh { background: #264653; }
+    .btn-close { background: #5c2626; }
+    #info {
+      display: none;
+      color: #aaa;
+      font-size: 13px;
+      text-align: center;
+      max-width: 450px;
+    }
   </style>
 </head>
 <body>
   <iframe id="graf1"></iframe>
   <iframe id="graf2"></iframe>
 
+  <div class="knapper">
+    <button class="btn-refresh" onclick="location.reload()">Refresh</button>
+    <button class="btn-close" onclick="lukkSide()">Close</button>
+  </div>
+  <div id="info">Chrome blokkerer lukking av denne fanen – bruk tilbake-knappen på telefonen for å gå ut uten å la fanen ligge åpen.</div>
+
   <script>
     const KANAL_ID = "3632885";
 
     const domene = ["thingspeak", "com"].join(".");
     const base = "https://" + domene + "/channels/" + KANAL_ID + "/charts/";
-    document.getElementById("graf1").src = base + "1?results=30&dynamic=true&width=auto";
-    document.getElementById("graf2").src = base + "2?results=30&dynamic=true&width=auto";
+    document.getElementById("graf1").src = base + "1?results=60&dynamic=true&width=auto";
+    document.getElementById("graf2").src = base + "2?results=60&dynamic=true&width=auto";
+
+    function lukkSide() {
+      window.close();
+      setTimeout(() => {
+        document.getElementById("info").style.display = "block";
+      }, 200);
+    }
   </script>
 </body>
 </html>
